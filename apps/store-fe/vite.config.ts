@@ -16,6 +16,7 @@ export default defineConfig({
   plugins: lazyPlugins(() => [react()]),
   server: {
     port: 5173,
+    strictPort: true,
     // In development the API runs on :4000; production uses VITE_API_URL.
     proxy: { "/api": "http://localhost:4000" },
   },

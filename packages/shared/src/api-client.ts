@@ -44,10 +44,16 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     }
 
     if (response.status === 204) return undefined as T;
-    const data = (await response.json().catch(() => ({}))) as {
-      error?: string;
-      fields?: Record<string, string>;
-    };
+    const parsed: unknown = await response.json().catch(() => undefined);
+    // A 200 that isn't JSON means the request hit the wrong server (e.g. a dev server without
+    // the /api proxy returning index.html). Fail loudly instead of handing back garbage.
+    if (response.ok && parsed === undefined) {
+      throw new ApiError(
+        response.status,
+        "The server sent an unexpected response. Is the API running?",
+      );
+    }
+    const data = (parsed ?? {}) as { error?: string; fields?: Record<string, string> };
     if (!response.ok) {
       if (response.status === 401 && token) options.onUnauthorized?.();
       throw new ApiError(response.status, data.error ?? "Something went wrong.", data.fields);
