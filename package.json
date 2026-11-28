@@ -1,0 +1,21 @@
+{
+  "name": "abnv",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ready": "vp check && vp run -r test && vp run -r build",
+    "dev": "vp run store-fe#dev",
+    "dev:admin": "vp run admin-fe#dev",
+    "dev:api": "vp run @abnv/api#dev",
+    "db:local": "vp run @abnv/api#db:local",
+    "prepare": "vp config"
+  },
+  "devDependencies": {
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@11.17.0"
+}

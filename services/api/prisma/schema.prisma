@@ -1,0 +1,284 @@
+// Every store-owned row carries companyId so a second company (multi-tenant) can be added
+// later without reshaping tables. Money is stored as whole rupees (Int).
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  STAFF
+}
+
+enum SockLength {
+  NO_SHOW
+  ANKLE
+  CREW
+  CALF
+  KNEE
+}
+
+enum Gender {
+  UNISEX
+  MEN
+  WOMEN
+}
+
+enum OfferType {
+  BUNDLE_PRICE
+  BUY_X_GET_Y
+  PERCENT_OFF
+  FLAT_OFF
+}
+
+enum OfferScope {
+  ALL
+  CATEGORIES
+  PRODUCTS
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PACKED
+  SHIPPED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+  RETURNED
+}
+
+enum PaymentMethod {
+  COD
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+enum OrderSource {
+  WEBSITE
+  INSTAGRAM
+  WHATSAPP
+  OFFLINE
+}
+
+model Company {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  name        String
+  orderPrefix String       @default("ABNV")
+  orderSeq    Int          @default(1000)
+  settings    Json
+  createdAt   DateTime     @default(now())
+  members     Membership[]
+  invites     Invite[]
+  categories  Category[]
+  products    Product[]
+  offers      Offer[]
+  orders      Order[]
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String       @default("")
+  phone        String       @default("")
+  passwordHash String?
+  googleId     String?      @unique
+  createdAt    DateTime     @default(now())
+  memberships  Membership[]
+  orders       Order[]
+}
+
+model Membership {
+  id        String     @id @default(cuid())
+  userId    String
+  companyId String
+  role      MemberRole
+  createdAt DateTime   @default(now())
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company   Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, companyId])
+}
+
+model Invite {
+  id         String     @id @default(cuid())
+  companyId  String
+  email      String
+  role       MemberRole
+  token      String     @unique
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime   @default(now())
+  company    Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+}
+
+model OtpCode {
+  id         String    @id @default(cuid())
+  email      String
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([email, createdAt])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  companyId   String
+  slug        String
+  name        String
+  description String    @default("")
+  color       String    @default("#ffd23f")
+  sortOrder   Int       @default(0)
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  products    Product[]
+
+  @@unique([companyId, slug])
+}
+
+model Product {
+  id          String     @id @default(cuid())
+  companyId   String
+  categoryId  String?
+  slug        String
+  name        String
+  description String     @default("")
+  length      SockLength @default(CREW)
+  gender      Gender     @default(UNISEX)
+  badges      String[]
+  tags        String[]
+  art         Json
+  images      String[]
+  isActive    Boolean    @default(true)
+  isFeatured  Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  company     Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  category    Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  variants    Variant[]
+
+  @@unique([companyId, slug])
+  @@index([companyId, isActive])
+}
+
+model Variant {
+  id        String      @id @default(cuid())
+  productId String
+  sku       String
+  title     String
+  packSize  Int         @default(1)
+  size      String?
+  mrp       Int
+  price     Int
+  stock     Int         @default(0)
+  position  Int         @default(0)
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@index([productId])
+}
+
+model Offer {
+  id          String     @id @default(cuid())
+  companyId   String
+  name        String
+  description String     @default("")
+  code        String?
+  type        OfferType
+  scope       OfferScope @default(ALL)
+  targetIds   String[]
+  quantity    Int        @default(0)
+  bundlePrice Int        @default(0)
+  buyQuantity Int        @default(0)
+  getQuantity Int        @default(0)
+  percent     Int        @default(0)
+  amount      Int        @default(0)
+  minSubtotal Int        @default(0)
+  maxDiscount Int?
+  autoApply   Boolean    @default(true)
+  isActive    Boolean    @default(true)
+  isFeatured  Boolean    @default(false)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdAt   DateTime   @default(now())
+  company     Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, code])
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  companyId      String
+  userId         String?
+  number         String        @unique
+  status         OrderStatus   @default(PENDING)
+  paymentMethod  PaymentMethod @default(COD)
+  paymentStatus  PaymentStatus @default(UNPAID)
+  source         OrderSource   @default(WEBSITE)
+  customerName   String
+  customerEmail  String
+  customerPhone  String
+  address        Json
+  subtotal       Int
+  discount       Int
+  shipping       Int
+  codFee         Int           @default(0)
+  total          Int
+  couponCode     String?
+  appliedOffers  String[]
+  notes          String        @default("")
+  courier        String        @default("")
+  trackingNumber String        @default("")
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  company        Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user           User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items          OrderItem[]
+  events         OrderEvent[]
+
+  @@index([companyId, createdAt])
+  @@index([companyId, status])
+  @@index([customerEmail])
+}
+
+model OrderItem {
+  id           String   @id @default(cuid())
+  orderId      String
+  productId    String?
+  variantId    String?
+  productName  String
+  variantTitle String
+  unitPrice    Int
+  quantity     Int
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant      Variant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+}
+
+model OrderEvent {
+  id        String      @id @default(cuid())
+  orderId   String
+  status    OrderStatus
+  note      String      @default("")
+  byUserId  String?
+  createdAt DateTime    @default(now())
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}

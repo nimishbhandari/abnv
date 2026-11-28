@@ -1,0 +1,119 @@
+/* Shared form styles for every admin editor. */
+.card {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  font-size: 1.05rem;
+}
+
+.cardHint {
+  margin-top: -10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d8d4c8;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(77, 124, 254, 0.18);
+}
+
+textarea.input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff1ee;
+  border: 1px solid #f3c2b6;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.success {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #e8fbf2;
+  border: 1px solid #a8e9cb;
+  color: #0b6e45;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .grid,
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+}

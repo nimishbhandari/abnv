@@ -1,0 +1,100 @@
+.backdrop,
+.backdropOpen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 20, 20, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.backdropOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(360px, 88vw);
+  background: var(--cream);
+  border-right: var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 20px 28px;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.backdropOpen .panel {
+  transform: none;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.links {
+  display: grid;
+}
+
+.big {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-decoration: none;
+  border-bottom: 2px dashed rgba(20, 20, 20, 0.2);
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+.deals {
+  display: grid;
+  gap: 8px;
+}
+
+.deal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border: var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--yellow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.footer {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+}

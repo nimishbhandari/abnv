@@ -1,0 +1,20 @@
+{
+  "name": "@abnv/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Types, zod schemas and pure pricing/offer logic shared by the storefront, admin and API.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vp test"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

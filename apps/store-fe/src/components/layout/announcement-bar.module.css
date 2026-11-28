@@ -1,0 +1,46 @@
+.bar {
+  background: var(--ink);
+  color: var(--yellow);
+  overflow: hidden;
+  border-bottom: var(--line);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+.bar:hover .track {
+  animation-play-state: paused;
+}
+
+.list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 22px 9px 0;
+  white-space: nowrap;
+}
+
+.star {
+  color: var(--tomato);
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

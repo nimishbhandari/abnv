@@ -1,0 +1,137 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--yellow);
+  border-bottom: var(--line);
+}
+
+.inner {
+  width: var(--page);
+  margin: 0 auto;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.shopTrigger {
+  position: relative;
+  height: 68px;
+  display: flex;
+  align-items: center;
+}
+
+.navLink,
+.navLinkHot {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: background 0.12s ease;
+}
+
+.navLink:hover,
+.navLink[aria-current="page"] {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+
+.navLinkHot {
+  background: var(--tomato);
+  color: #fff;
+  border-color: var(--ink);
+  transform: rotate(-3deg);
+}
+
+.navLinkHot:hover {
+  transform: rotate(2deg) scale(1.05);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.iconButton:hover {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+
+.bagButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 14px 0 12px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--yellow);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--tomato);
+}
+
+.count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  min-width: 1ch;
+}
+
+.bump {
+  animation: bump 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.18) rotate(-6deg);
+  }
+}
+
+.burger {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+  .burger {
+    display: grid;
+    margin-left: -8px;
+  }
+  .inner {
+    gap: 8px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hideSmall {
+    display: none;
+  }
+}

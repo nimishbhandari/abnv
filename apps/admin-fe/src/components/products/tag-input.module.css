@@ -1,0 +1,66 @@
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid #d8d4c8;
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.box:focus-within {
+  border-color: var(--ink);
+}
+
+.box input {
+  flex: 1;
+  min-width: 120px;
+  border: 0;
+  padding: 4px;
+  outline: none;
+  font-weight: 500;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px 3px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.chip button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.suggestions button {
+  padding: 2px 9px;
+  border: 1px dashed #cfcabe;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.suggestions button:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}

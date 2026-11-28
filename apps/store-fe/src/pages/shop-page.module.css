@@ -1,0 +1,38 @@
+.page {
+  width: var(--page);
+  margin: 32px auto 0;
+}
+
+.banner {
+  display: grid;
+  gap: 8px;
+  padding: 36px 32px;
+  margin-bottom: 28px;
+  border: var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.banner h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.banner p {
+  font-weight: 500;
+  max-width: 52ch;
+}
+
+.crumb {
+  font-size: 0.8rem;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 560px) {
+  .banner {
+    padding: 24px 20px;
+  }
+}

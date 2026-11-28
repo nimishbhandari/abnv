@@ -1,0 +1,40 @@
+.perks {
+  display: grid;
+  gap: 10px;
+}
+
+.shipping {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.meter {
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--mint) 0 8px, #2fc884 8px 16px);
+  border-right: 2px solid var(--ink);
+  transition: width 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.nudge {
+  display: block;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--pink);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.nudge:hover {
+  background: #ff97c4;
+}

@@ -1,0 +1,62 @@
+.generator {
+  border: 1px dashed #cfcabe;
+  border-radius: 12px;
+  background: #fbfaf6;
+}
+
+.generator summary {
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.genBody {
+  display: grid;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+
+.packs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-weight: 600;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 0 6px 6px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table td {
+  padding: 4px;
+}
+
+.small {
+  width: 84px;
+}
+
+.bad {
+  border-color: var(--danger) !important;
+  background: #fff1ee !important;
+}
+
+.warn {
+  background: #fff8db !important;
+}

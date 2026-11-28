@@ -1,0 +1,22 @@
+{
+  "name": "@abnv/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React pieces shared by the storefront and admin, starting with the parametric sock illustration.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@abnv/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  }
+}

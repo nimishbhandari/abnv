@@ -1,0 +1,111 @@
+.gallery {
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 92px;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(20, 20, 20, 0.12) 1.5px,
+    transparent 0
+  ) !important;
+  background-size: 22px 22px !important;
+}
+
+.pack {
+  width: 66%;
+  animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.single {
+  width: 52%;
+  transform: rotate(-10deg);
+  animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: 78%;
+  animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.pair > :first-child {
+  transform: rotate(-8deg) translateX(10%);
+}
+
+.pair > :last-child {
+  transform: rotate(8deg) translateX(-10%);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.85) rotate(-6deg);
+    opacity: 0.3;
+  }
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+}
+
+.thumb,
+.thumbOn {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.7;
+}
+
+.thumbOn {
+  opacity: 1;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.thumb img,
+.thumbOn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbArt {
+  width: 70%;
+}
+
+.thumbArt .pair {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    position: static;
+  }
+  .thumb,
+  .thumbOn {
+    width: 70px;
+  }
+}

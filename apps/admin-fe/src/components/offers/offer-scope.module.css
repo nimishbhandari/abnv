@@ -1,0 +1,37 @@
+.scopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.target,
+.targetOn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid #d8d4c8;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.target input,
+.targetOn input {
+  display: none;
+}
+
+.targetOn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--yellow);
+}

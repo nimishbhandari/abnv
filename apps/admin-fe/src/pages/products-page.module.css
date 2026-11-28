@@ -1,0 +1,51 @@
+.search {
+  max-width: 360px;
+  margin-bottom: 14px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f6f4ef;
+}
+
+.thumb svg {
+  width: 100%;
+  height: 100%;
+}
+
+.lowStock {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.live,
+.hidden {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #e3f9ee;
+  color: #0b6e45;
+}
+
+.hidden {
+  background: #f1efe9;
+  color: #7a756b;
+}
+
+.featured {
+  margin-left: 6px;
+  color: #c79300;
+}
