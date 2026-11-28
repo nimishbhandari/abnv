@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   ApiError,
   categoryInputSchema,
@@ -27,11 +27,19 @@ export function CategoriesPage() {
   const [editing, setEditing] = useState<Category | null>(null);
   const [draft, setDraft] = useState<CategoryInput>(EMPTY);
   const [error, setError] = useState("");
+  // New categories go to the end of the menu, not the front.
+  const nextOrder =
+    Math.max(0, ...(categories.data ?? []).map((category) => category.sortOrder)) + 1;
+
+  useEffect(() => {
+    if (!editing)
+      setDraft((current) => (current.name ? current : { ...current, sortOrder: nextOrder }));
+  }, [editing, nextOrder]);
 
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: ["categories"] });
     setEditing(null);
-    setDraft({ ...EMPTY, sortOrder: (categories.data?.length ?? 0) + 1 });
+    setDraft({ ...EMPTY, sortOrder: nextOrder });
   };
   const save = useMutation({
     mutationFn: (input: CategoryInput) =>

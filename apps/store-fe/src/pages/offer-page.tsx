@@ -37,7 +37,9 @@ export function OfferPage() {
     <div className={styles.page}>
       <header className={styles.banner}>
         <div>
-          <p className={styles.kicker}>Build your box</p>
+          <p className={styles.kicker}>
+            {offer.code ? `Use code ${offer.code} at checkout` : "Build your box"}
+          </p>
           <h1>{describeOffer(offer)}</h1>
           <p>{offer.description}</p>
           <small>{describeOfferTerms(offer)}</small>

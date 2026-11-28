@@ -6,6 +6,8 @@
 .wall {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  /* Pegs are rotated and scale on hover; keep them from widening the page on phones. */
+  overflow: hidden;
   gap: 26px 18px;
   padding: 32px 24px;
   border: var(--line);
@@ -17,6 +19,7 @@
 }
 
 .peg {
+  min-width: 0;
   position: relative;
   display: grid;
   justify-items: center;
@@ -48,7 +51,11 @@
   width: 82%;
 }
 
+/* minmax(0) columns + a capped label stop long names ("Pani Puri Pop") stretching the grid. */
 .label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 2px 8px;
   border: 2px solid var(--ink);
   border-radius: 999px;
@@ -68,7 +75,7 @@
 
 @media (max-width: 560px) {
   .wall {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding: 20px 12px;
   }
 }

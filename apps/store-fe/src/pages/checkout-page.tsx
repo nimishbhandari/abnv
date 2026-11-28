@@ -56,7 +56,16 @@ export function CheckoutPage() {
     event.preventDefault();
     setServerError("");
     const input = build(lines, couponCode);
-    if (input) placeOrder.mutate(input);
+    if (input) {
+      placeOrder.mutate(input);
+      return;
+    }
+    // On phones the first error can be far above the button: bring it into view.
+    requestAnimationFrame(() => {
+      const firstError = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+      firstError?.scrollIntoView({ behavior: "smooth", block: "center" });
+      firstError?.focus({ preventScroll: true });
+    });
   }
 
   return (
@@ -151,6 +160,7 @@ export function CheckoutPage() {
               <select
                 className={errors.state ? fieldStyles.inputError : fieldStyles.input}
                 value={draft.state}
+                aria-invalid={!!errors.state}
                 onChange={(event) => set("state", event.target.value)}
                 autoComplete="address-level1"
               >
