@@ -53,7 +53,7 @@ export function MobileMenu({ open, onClose, categories, offers }: MobileMenuProp
           <div className={styles.deals}>
             {deals.map((offer) => (
               <Link key={offer.id} to={`/offers/${offer.id}`} className={styles.deal}>
-                {describeOffer(offer)} <Icon name="arrow" size={18} />
+                {offer.name || describeOffer(offer)} <Icon name="arrow" size={18} />
               </Link>
             ))}
           </div>

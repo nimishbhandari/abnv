@@ -83,7 +83,7 @@ export function OrderDetailPage() {
               </div>
             </dl>
           </section>
-          <OrderShippingForm key={order.id + order.status} order={order} />
+          <OrderShippingForm key={order.id} order={order} />
         </div>
 
         <div className={styles.column}>

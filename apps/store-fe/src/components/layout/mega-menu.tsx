@@ -56,7 +56,7 @@ export function MegaMenu({ categories, offers }: MegaMenuProps) {
         <h4>Build your box</h4>
         {deals.map((offer) => (
           <Link key={offer.id} to={`/offers/${offer.id}`} className={styles.deal}>
-            <strong>{describeOffer(offer)}</strong>
+            <strong>{offer.name || describeOffer(offer)}</strong>
             <span>{offer.description}</span>
           </Link>
         ))}
