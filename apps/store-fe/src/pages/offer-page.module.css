@@ -1,0 +1,90 @@
+.page {
+  width: var(--page);
+  margin: 32px auto 0;
+}
+
+.banner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 34px;
+  margin-bottom: 32px;
+  border: var(--line);
+  border-radius: 24px;
+  background: var(--yellow);
+  box-shadow: var(--shadow-lg);
+}
+
+.banner h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  margin: 6px 0 10px;
+}
+
+.banner small {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.kicker {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--tomato);
+}
+
+.progress {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 20px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.progress p {
+  font-weight: 700;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot,
+.slotFull {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.slotFull {
+  border-style: solid;
+  background: var(--mint);
+  font-size: 1.4rem;
+  animation: drop-in 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes drop-in {
+  from {
+    transform: scale(0.5) rotate(-20deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .banner {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}

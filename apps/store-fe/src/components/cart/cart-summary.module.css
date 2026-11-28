@@ -1,0 +1,69 @@
+.summary,
+.compact {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.summary div,
+.compact div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary dt,
+.compact dt {
+  color: var(--ink-soft);
+}
+
+.summary dd,
+.compact dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.compact {
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.offer dt,
+.offer dd {
+  color: #0b7a4b;
+  font-weight: 700;
+}
+
+.free {
+  color: #0b7a4b;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.total {
+  padding-top: 12px;
+  border-top: var(--line);
+  font-size: 1.25rem;
+}
+
+.total dt {
+  color: var(--ink) !important;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.total dd {
+  font-family: var(--font-display);
+  font-weight: 800 !important;
+}
+
+.savings {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: center;
+}

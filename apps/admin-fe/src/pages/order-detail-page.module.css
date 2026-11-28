@@ -1,0 +1,84 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.column {
+  display: grid;
+  gap: 18px;
+}
+
+.totals {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.totals dt {
+  color: var(--ink-soft);
+}
+
+.totals small {
+  font-size: 0.8rem;
+}
+
+.totals dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  padding-top: 8px;
+  border-top: var(--line);
+}
+
+.total dt,
+.total dd {
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+  font-size: 1.1rem;
+}
+
+.customer {
+  display: grid;
+  gap: 2px;
+}
+
+.customer a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.customer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.whatsapp {
+  margin-top: 6px;
+  font-weight: 700;
+  color: #128c4a !important;
+}
+
+.address {
+  font-style: normal;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fbfaf6;
+  border: var(--line);
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

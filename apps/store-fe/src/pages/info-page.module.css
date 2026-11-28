@@ -1,0 +1,41 @@
+.page {
+  width: min(760px, 100% - 32px);
+  margin: 40px auto 0;
+  display: grid;
+  gap: 22px;
+}
+
+.head {
+  padding: 30px;
+  border: var(--line);
+  border-radius: 24px;
+  background: var(--mint);
+  box-shadow: var(--shadow);
+}
+
+.head h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.head p {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.section {
+  padding: 22px 24px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.section p {
+  color: var(--ink-soft);
+}

@@ -1,0 +1,167 @@
+.page {
+  width: var(--page);
+  margin: 24px auto 0;
+}
+
+.crumbs {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+
+.crumbs a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.info {
+  display: grid;
+  gap: 16px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.badges span {
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badges .meta {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.info h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+}
+
+.priceRow s {
+  color: var(--ink-soft);
+}
+
+.off {
+  padding: 3px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--mint);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.tax {
+  margin-top: -12px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.description {
+  font-size: 1.05rem;
+}
+
+.deals {
+  display: grid;
+  gap: 8px;
+}
+
+.deal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--pink) 35%, white);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.deal:hover {
+  background: color-mix(in srgb, var(--pink) 60%, white);
+}
+
+.buy {
+  display: flex;
+  gap: 12px;
+}
+
+.addButton {
+  flex: 1;
+}
+
+.low {
+  font-weight: 700;
+  color: #b42300;
+}
+
+.perks {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 16px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.related {
+  margin-top: 96px;
+}
+
+.related h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

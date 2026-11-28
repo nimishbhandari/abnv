@@ -1,0 +1,32 @@
+.types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.type,
+.typeOn {
+  padding: 12px 10px;
+  border: 1px solid #d8d4c8;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.type:hover {
+  border-color: var(--ink);
+}
+
+.typeOn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--yellow);
+}
+
+@media (max-width: 720px) {
+  .types {
+    grid-template-columns: 1fr 1fr;
+  }
+}

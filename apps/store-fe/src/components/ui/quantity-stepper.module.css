@@ -1,0 +1,48 @@
+.stepper {
+  display: inline-grid;
+  grid-template-columns: auto minmax(2ch, auto) auto;
+  align-items: center;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.stepper button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--yellow);
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stepper span {
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.md button {
+  width: 42px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+
+.sm button {
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+}
+
+.sm span {
+  font-size: 0.9rem;
+}

@@ -1,0 +1,83 @@
+:root {
+  --ink: #141414;
+  --ink-soft: #5b5b5b;
+  --muted: #8a8a8a;
+  --bg: #f6f4ef;
+  --panel: #ffffff;
+  --line-color: #e4e1d8;
+  --line: 1px solid var(--line-color);
+  --yellow: #ffd23f;
+  --tomato: #ff5a36;
+  --mint: #3ddc97;
+  --blue: #4d7cfe;
+  --lilac: #c08bff;
+  --pink: #ff7eb6;
+  --danger: #c62d0a;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 2px rgba(20, 20, 20, 0.05), 0 4px 16px rgba(20, 20, 20, 0.04);
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --ui-ink: var(--ink);
+  --ui-on-ink: var(--yellow);
+  --ui-accent: var(--ink);
+  --ui-on-accent: var(--yellow);
+  --ui-accent-soft: rgba(77, 124, 254, 0.25);
+  --ui-surface: var(--bg);
+  --ui-border: 1px solid #d8d4c8;
+  --ui-radius: 10px;
+
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}

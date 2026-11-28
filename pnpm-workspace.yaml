@@ -1,0 +1,39 @@
+packages:
+  - apps/*
+  - packages/*
+  - services/*
+
+catalogMode: prefer
+
+catalog:
+  "@types/node": ^24
+  typescript: ~6.0.2
+  # Pinned exactly, same as endgamesforchess: newer vite-plus-core builds ship a broken native
+  # rolldown binding lookup (MODULE_NOT_FOUND: rolldown-binding.darwin-universal.node).
+  vite: npm:@voidzero-dev/vite-plus-core@0.2.6
+  vitest: npm:@voidzero-dev/vite-plus-test@0.1.24
+  vite-plus: 0.2.6
+  react: ^19.2.7
+  react-dom: ^19.2.7
+  "@types/react": ^19.2.17
+  "@types/react-dom": ^19.2.3
+  "@vitejs/plugin-react": ^6.0.3
+  react-router: ^7.18.7
+  "@tanstack/react-query": ^5.108.4
+  zod: ^4.6.7
+overrides:
+  vite: "catalog:"
+  vitest: "catalog:"
+  # Keeps a transitive @types/node from spawning a second vite-plus-core peer variant.
+  "@types/node": "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+    - vitest
+  allowedVersions:
+    vite: "*"
+    vitest: "*"
+allowBuilds:
+  prisma: true
+  "@prisma/engines": true
+  esbuild: true

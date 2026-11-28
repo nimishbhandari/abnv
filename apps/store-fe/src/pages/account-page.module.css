@@ -1,0 +1,104 @@
+.page {
+  width: min(900px, 100% - 32px);
+  margin: 36px auto 0;
+  display: grid;
+  gap: 32px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  padding: 28px;
+  border: var(--line);
+  border-radius: 24px;
+  background: var(--pink);
+  box-shadow: var(--shadow);
+}
+
+.head h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 800;
+}
+
+.eyebrow {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+.title {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+
+.orders {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 20px;
+  border: var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  text-decoration: none;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.order:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.order > div {
+  display: grid;
+}
+
+.order small {
+  color: var(--ink-soft);
+}
+
+.status {
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.status[data-status="DELIVERED"] {
+  background: var(--mint);
+}
+
+.status[data-status="CANCELLED"],
+.status[data-status="RETURNED"] {
+  background: #eee;
+}
+
+@media (max-width: 560px) {
+  .head {
+    flex-direction: column;
+    align-items: start;
+    padding: 20px;
+  }
+  .order {
+    grid-template-columns: 1fr auto;
+  }
+  .status {
+    grid-row: 2;
+    justify-self: start;
+  }
+}

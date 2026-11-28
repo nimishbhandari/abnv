@@ -1,0 +1,130 @@
+/* Themed through CSS variables each app sets: --ui-ink, --ui-accent, --ui-surface, --ui-radius, --ui-border. */
+.panel {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+}
+
+.tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: var(--ui-border, 1px solid #d4d4d4);
+  border-radius: 999px;
+  background: var(--ui-surface, #f6f6f6);
+}
+
+.tab,
+.tabActive {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ui-ink, #141414);
+}
+
+.tabActive {
+  background: var(--ui-ink, #141414);
+  color: var(--ui-on-ink, #fff);
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.field input {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 12px 14px;
+  border: var(--ui-border, 1px solid #d4d4d4);
+  border-radius: var(--ui-radius, 12px);
+  background: #fff;
+  color: var(--ui-ink, #141414);
+  outline: none;
+}
+
+.field input:focus-visible {
+  box-shadow: 0 0 0 3px var(--ui-accent-soft, rgba(255, 90, 54, 0.3));
+}
+
+.field input[readonly] {
+  background: var(--ui-surface, #f6f6f6);
+}
+
+.submit {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 18px;
+  border: var(--ui-border, 1px solid #141414);
+  border-radius: var(--ui-radius, 12px);
+  background: var(--ui-accent, #ff5a36);
+  color: var(--ui-on-accent, #fff);
+  box-shadow: var(--ui-shadow, none);
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.submit:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.link {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+  color: var(--ui-ink, #141414);
+  justify-self: center;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffe5e0;
+  color: #a1260b;
+  font-size: 0.9rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #777;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d4d4d4;
+}

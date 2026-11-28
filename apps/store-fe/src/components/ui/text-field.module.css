@@ -1,0 +1,46 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.input,
+.inputError {
+  width: 100%;
+  padding: 12px 14px;
+  border: var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 0.12s ease;
+}
+
+.input:focus,
+.inputError:focus {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+select.input {
+  cursor: pointer;
+}
+
+.inputError {
+  border-color: #c62d0a;
+  background: #fff4f1;
+}
+
+.error {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b42300;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}

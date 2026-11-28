@@ -1,0 +1,4 @@
+.faq {
+  width: min(860px, 100% - 32px);
+  margin: 110px auto 0;
+}

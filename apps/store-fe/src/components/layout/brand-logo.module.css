@@ -1,0 +1,29 @@
+.logo,
+.inverted {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.inverted {
+  color: var(--yellow);
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  transform: rotate(-14deg);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.logo:hover .mark,
+.inverted:hover .mark {
+  transform: rotate(8deg) scale(1.08);
+}
